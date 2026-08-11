@@ -1,0 +1,27 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="118" y1="80" x2="900" y2="948" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B8BFF"/>
+      <stop offset="0.5" stop-color="#6654EC"/>
+      <stop offset="1" stop-color="#243D9B"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="250" y1="260" x2="777" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#C9D8FF" stop-opacity="0.86"/>
+    </linearGradient>
+    <filter id="shadow" x="120" y="182" width="790" height="690" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="34" stdDeviation="35" flood-color="#10133D" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect x="38" y="38" width="948" height="948" rx="240" fill="url(#bg)"/>
+  <circle cx="793" cy="214" r="118" fill="white" fill-opacity="0.07"/>
+  <circle cx="197" cy="837" r="182" fill="#40DDF4" fill-opacity="0.08"/>
+  <g filter="url(#shadow)">
+    <path d="M307 327C239 327 196 369 180 433L133 622C113 700 176 767 252 741L357 705C398 691 439 718 439 762V775C439 800 459 820 484 820H540C565 820 585 800 585 775V762C585 718 626 691 667 705L772 741C848 767 911 700 891 622L844 433C828 369 785 327 717 327H307Z" fill="url(#shine)"/>
+    <path d="M390 421V488H323V548H390V615H450V548H517V488H450V421H390Z" fill="#5141C8"/>
+    <circle cx="690" cy="465" r="42" fill="#5141C8"/>
+    <circle cx="770" cy="548" r="42" fill="#5141C8"/>
+    <path d="M589 535C616 505 642 505 669 535" stroke="#7768EE" stroke-width="22" stroke-linecap="round"/>
+    <path d="M360 327C392 259 448 219 512 219C576 219 632 259 664 327" stroke="white" stroke-opacity="0.82" stroke-width="38" stroke-linecap="round"/>
+  </g>
+</svg>
