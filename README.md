@@ -1,75 +1,156 @@
-# Discord Game Emulator
-
-An experimental Windows desktop utility for choosing an entry from Discord's
-detectable-game catalogue and publishing a cosmetic **Playing** presence through
-Discord's local Rich Presence IPC.
-
-> [!CAUTION]
-> This project is unofficial and not affiliated with Discord. It deliberately
-> connects with application IDs belonging to other games. That may conflict with
-> Discord's terms, developer rules, or the represented game's expectations, and
-> Discord can block the technique at any time. Use it only if you accept the
-> possibility of breakage or account action.
-
-<p>
-  <a href="https://ko-fi.com/D4P124RWI9">
-    <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" height="36" alt="Support this project on Ko-fi">
-  </a>
+<p align="center">
+  <img src="docs/assets/readme-hero.webp" width="100%" alt="An original cinematic panorama of pirate, fantasy, racing and science-fiction game worlds converging around a luminous presence signal">
 </p>
 
-## What the first release does
+<h1 align="center">Discord Game Emulator</h1>
 
-- Downloads Discord's detectable-game catalogue and caches it locally.
-- Searches official names and aliases, with favourites for quick access.
-- Validates the selected application ID against that downloaded catalogue.
-- Sends optional details, state, artwork, and an elapsed timer via local IPC.
-- Clears the presence with one click or automatically when the process exits.
-- Opens the project's Ko-fi page from a prominent in-app button.
+<p align="center">
+  <strong>Choose the identity. Shape the activity. Go live.</strong><br>
+  A polished Windows utility for publishing cosmetic game presence through Discord's local Rich Presence connection.
+</p>
 
-## Explicit non-goals
+<p align="center">
+  <a href="https://github.com/Conroy1988/Discord-Game-Emulator/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/Download-v0.1.0_for_Windows-765FFF?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Discord Game Emulator v0.1.0"></a>
+  <a href="https://ko-fi.com/D4P124RWI9"><img src="https://img.shields.io/badge/Support_on_Ko--fi-72A4F2?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support the project on Ko-fi"></a>
+</p>
 
-This is a cosmetic presence experiment. It does **not**:
+<p align="center">
+  <a href="https://github.com/Conroy1988/Discord-Game-Emulator/actions/workflows/ci.yml"><img src="https://github.com/Conroy1988/Discord-Game-Emulator/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/Conroy1988/Discord-Game-Emulator/releases"><img src="https://img.shields.io/github/v/release/Conroy1988/Discord-Game-Emulator?include_prereleases&sort=semver&style=flat-square&color=765FFF" alt="Latest release"></a>
+  <a href="https://github.com/Conroy1988/Discord-Game-Emulator/releases"><img src="https://img.shields.io/github/downloads/Conroy1988/Discord-Game-Emulator/total?style=flat-square&color=4DA7D7" alt="Total downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Conroy1988/Discord-Game-Emulator?style=flat-square&color=52E0A2" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/platform-Windows_10%2F11-1F6FEB?style=flat-square&logo=windows11" alt="Windows 10 and 11">
+</p>
 
-- automate Discord Quests, Orbs, rewards, or achievements;
-- claim that a game is owned, licensed, installed, or launched;
-- create fake Steam manifests or game processes;
-- inject into, patch, scrape, or modify the Discord client;
-- read account tokens, messages, friends, servers, or credentials;
-- provide arbitrary custom application IDs.
+> [!CAUTION]
+> **Experimental and unofficial.** This project is not affiliated with Discord
+> or any represented game publisher. It connects using third-party game
+> application IDs from Discord's detectable catalogue. Discord may restrict the
+> technique at any time, and using it may conflict with platform or publisher
+> rules. It creates cosmetic presence only and does not complete Quests, earn
+> Orbs, verify ownership, or prove that a game is running.
+
+## Your game presence, your choice
+
+Discord Game Emulator turns a normally technical Rich Presence experiment into
+a focused desktop experience: search the catalogue, choose a recognised game,
+add optional activity text, and publish it with one click.
+
+| Discover | Configure | Emulate |
+|:--|:--|:--|
+| Search official names and aliases from Discord's detectable-game catalogue. | Add optional details, state and an elapsed-session timer with a live preview. | Send the canonical application identity through local Discord IPC, then stop it instantly. |
+
+<table>
+  <tr>
+    <td width="47%" align="center">
+      <img src="docs/assets/app-preview.png" width="420" alt="Discord Game Emulator presence editor showing an official game identity, optional details, state and elapsed timer">
+      <br>
+      <sub>Live presence editor — catalogue artwork and game names remain the property of their respective owners.</sub>
+    </td>
+    <td width="53%" valign="top">
+      <h3>Built for clarity</h3>
+      <p><strong>Official-ID indicator</strong><br>Always see the exact application identity being used.</p>
+      <p><strong>Discord-style preview</strong><br>Review the game, artwork, details, state and timer before publishing.</p>
+      <p><strong>Backend trust boundary</strong><br>The Rust backend ignores supplied names and artwork, then resolves the canonical catalogue record itself.</p>
+      <p><strong>One-click cleanup</strong><br>Stop Emulating clears the activity and closes the local IPC session.</p>
+      <p><strong>Private by design</strong><br>No account system, analytics, advertising identifiers or Discord tokens.</p>
+    </td>
+  </tr>
+</table>
+
+## What makes it different
+
+| Capability | Implementation |
+|:--|:--|
+| **Recognised game identities** | Downloads and locally caches Discord's detectable-application catalogue. |
+| **Canonical validation** | Only IDs contained in the active catalogue snapshot are accepted. There is no arbitrary-ID field. |
+| **Local presence transport** | Uses Discord's operating-system IPC pipe and the `SET_ACTIVITY` command. |
+| **Activity customisation** | Optional details, state, artwork and elapsed time with Discord-compatible limits. |
+| **Fast repeat selection** | Search ranking, aliases and locally stored favourites. |
+| **Resilient catalogue** | Refreshes after 24 hours and can fall back to a previously cached snapshot. |
+| **Narrow permissions** | External navigation is restricted to the project's exact Ko-fi page. |
+| **No account access** | No Discord login, token, messages, friends, servers or credentials are read. |
 
 ## How it works
 
-1. The Rust backend fetches Discord's unauthenticated detectable-application
-   dataset and caches a filtered copy in the operating-system app cache.
-2. The UI searches the local copy. The backend will only accept an ID found in
-   the loaded snapshot; it ignores client-supplied names and artwork.
-3. When **Emulate to Discord** is clicked, the app opens one of Discord's local
-   IPC pipes and handshakes using the chosen game's application ID.
-4. A `SET_ACTIVITY` payload publishes a Playing activity. **Stop Emulating**
-   sends an empty activity and closes the IPC session.
+```mermaid
+flowchart LR
+    A["Detectable-game catalogue"] --> B["Rust cache + validator"]
+    B --> C["React game selector"]
+    C -->|"selected ID + activity text"| B
+    B --> D["Discord local IPC"]
+    D --> E["Visible Playing activity"]
+```
 
-No Discord login or bot token is used. The signed-in Discord desktop client is
-the only account-facing component.
+1. The Rust backend requests Discord's unauthenticated detectable-application
+   dataset and stores a minimal filtered cache.
+2. The React interface searches that cache and sends only the selected ID plus
+   optional activity fields back to Rust.
+3. Rust resolves the game again, opens a Discord IPC pipe and handshakes with
+   the selected application ID.
+4. A Rich Presence payload publishes the activity for this process. Stopping
+   or closing the utility clears it and closes the pipe.
 
-## Requirements
+The signed-in Discord desktop client remains the only account-facing component.
 
-- Windows 10 or Windows 11 (64-bit)
-- The standard Discord desktop client, open and signed in
-- Internet access for the initial catalogue download
-- Discord's **Activity Privacy** setting enabled if friends should see it
+## Download for Windows
 
-## Install
+### Recommended installer
 
-Download the latest `.exe` (NSIS) or `.msi` installer from the repository's
-Releases page. Early builds may be unsigned, so Windows can show a SmartScreen
-warning. Verify the release checksum before running an unsigned build.
+**[Download `Discord.Game.Emulator_0.1.0_x64-setup.exe`](https://github.com/Conroy1988/Discord-Game-Emulator/releases/download/v0.1.0/Discord.Game.Emulator_0.1.0_x64-setup.exe)**
+
+An MSI and SHA-256 checksum file are available on the
+**[v0.1.0 release page](https://github.com/Conroy1988/Discord-Game-Emulator/releases/tag/v0.1.0)**.
+
+> [!NOTE]
+> The experimental installers are currently unsigned. Windows SmartScreen may
+> show an **Unknown publisher** warning. Verify the published SHA-256 checksum
+> before running an unsigned build.
+
+### Requirements
+
+- Windows 10 or Windows 11, 64-bit.
+- The standard Discord desktop application, open and signed in.
+- Internet access for the first catalogue download.
+- Discord **Activity Privacy** enabled if other users should see the presence.
+
+### First run
+
+1. Install and open Discord Game Emulator.
+2. Refresh the catalogue, then search for a game.
+3. Select the game and optionally enter details or state text.
+4. Click **Emulate to Discord**.
+5. Click **Stop Emulating** when finished.
+
+## Deliberately out of scope
+
+This project does **not**:
+
+- automate or complete Discord Quests, Orbs, rewards or achievements;
+- claim that a game is owned, licensed, installed or launched;
+- create fake Steam manifests, executables or game processes;
+- inject into, patch, scrape or modify the Discord client;
+- read Discord tokens, messages, friends, servers or credentials;
+- accept arbitrary custom application IDs.
+
+## Built with
+
+<p>
+  <img src="https://img.shields.io/badge/Tauri_2-FFC131?style=for-the-badge&logo=tauri&logoColor=10131A" alt="Tauri 2">
+  <img src="https://img.shields.io/badge/Rust-10131A?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite 8">
+</p>
 
 ## Develop locally
 
-Prerequisites: Node.js 20+, Rust stable, and the platform dependencies listed in
-the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/).
+Install Node.js 20+, Rust stable, and the platform dependencies listed in the
+[Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/).
 
 ```powershell
+git clone https://github.com/Conroy1988/Discord-Game-Emulator.git
+cd Discord-Game-Emulator
 npm install
 npm run check
 npm run tauri dev
@@ -81,36 +162,53 @@ Build Windows installers:
 npm run tauri build
 ```
 
-The React/Vite interface can be previewed without Tauri using `npm run dev`.
-That preview uses three demo catalogue records and cannot reach Discord IPC.
+The React interface can be previewed without Tauri using `npm run dev`. That
+preview uses demo catalogue records and cannot reach Discord IPC.
+
+## Quality gates
+
+Every change to `main` runs:
+
+- TypeScript validation, Vitest and a production Vite build;
+- Rust formatting and Clippy with warnings denied;
+- Rust catalogue, search and request-boundary tests; and
+- a native Windows Tauri build.
+
+See the [technical notes](docs/TECHNICAL_NOTES.md) and
+[Windows release test plan](docs/TEST_PLAN.md) for deeper implementation and
+verification details.
 
 ## Known limitations
 
-- Discord's detectable-game endpoint is not a documented, stable public API.
-- A catalogue ID can disappear or change without notice.
-- Individual applications can have Rich Presence configurations that reject or
-  ignore some custom fields or artwork.
-- Discord or a real game can overwrite the activity while this app is running.
-- The core behavior must be re-tested against real Discord Windows releases;
-  automated tests cannot prove that Discord will render every identity.
+- Discord's detectable-game endpoint is not a documented stable public API.
+- Catalogue entries can disappear or change without notice.
+- Some game configurations ignore custom text or external artwork.
+- Discord or a genuine game can replace the activity while this utility runs.
+- Cosmetic presence does not count as genuine gameplay or Quest progress.
+- Automated checks cannot prove that every Discord version will render every
+  application identity.
 
-See [technical notes](docs/TECHNICAL_NOTES.md) and the
-[Windows test plan](docs/TEST_PLAN.md) for implementation and verification
-details.
+## Privacy, security and contributing
 
-## Privacy and security
+- Read the project's [privacy statement](PRIVACY.md).
+- Review the [security policy and capability boundaries](SECURITY.md).
+- Follow the [contribution guide](CONTRIBUTING.md) before opening a pull request.
+- Never include tokens, credentials or private Discord data in an issue.
 
-The project has no analytics and stores no account data. Read
-[PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). Please do not include
-tokens, credentials, or private Discord data in bug reports.
+## Support the project
 
-## Contributing
+If Discord Game Emulator made you smile, helped with a presence experiment or
+saved you time, you can support continued development here:
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue for significant design
-changes, and keep all work within the cosmetic-presence scope above.
+<p align="center">
+  <a href="https://ko-fi.com/D4P124RWI9"><img src="https://img.shields.io/badge/Support_me_on_Ko--fi-72A4F2?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a>
+</p>
 
-## License and trademarks
+## Licence and trademarks
 
-Code is available under the [MIT License](LICENSE). “Discord” and game names are
-trademarks of their respective owners. Their presence in the catalogue does not
-imply sponsorship, affiliation, or endorsement.
+The source is released under the [MIT Licence](LICENSE). Discord and all game
+names, artwork and related marks are the property of their respective owners.
+Catalogue availability does not imply sponsorship, affiliation or endorsement.
+
+The panoramic hero artwork in this repository was created specifically for
+Discord Game Emulator and does not depict any existing game franchise.
